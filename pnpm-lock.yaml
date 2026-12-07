@@ -30,6 +30,12 @@ importers:
         specifier: workspace:^
         version: link:../core
 
+  packages/brevo:
+    devDependencies:
+      '@alimzen/relayo':
+        specifier: workspace:^
+        version: link:../core
+
   packages/cli: {}
 
   packages/cloud:
@@ -43,6 +49,12 @@ importers:
         version: link:../core
 
   packages/core: {}
+
+  packages/fcm:
+    devDependencies:
+      '@alimzen/relayo':
+        specifier: workspace:^
+        version: link:../core
 
   packages/imap:
     dependencies:
@@ -61,6 +73,12 @@ importers:
         version: 3.3.1
 
   packages/mailgun:
+    devDependencies:
+      '@alimzen/relayo':
+        specifier: workspace:^
+        version: link:../core
+
+  packages/mailjet:
     devDependencies:
       '@alimzen/relayo':
         specifier: workspace:^
@@ -101,6 +119,12 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
+
+  packages/plivo:
+    devDependencies:
+      '@alimzen/relayo':
+        specifier: workspace:^
+        version: link:../core
 
   packages/postmark:
     devDependencies:
@@ -152,6 +176,18 @@ importers:
         specifier: ^3.19.23
         version: 3.19.23
 
+  packages/telegram:
+    devDependencies:
+      '@alimzen/relayo':
+        specifier: workspace:^
+        version: link:../core
+
+  packages/telnyx:
+    devDependencies:
+      '@alimzen/relayo':
+        specifier: workspace:^
+        version: link:../core
+
   packages/twilio:
     devDependencies:
       '@alimzen/relayo':
@@ -159,6 +195,12 @@ importers:
         version: link:../core
 
   packages/vonage:
+    devDependencies:
+      '@alimzen/relayo':
+        specifier: workspace:^
+        version: link:../core
+
+  packages/whatsapp:
     devDependencies:
       '@alimzen/relayo':
         specifier: workspace:^
