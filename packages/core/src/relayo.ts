@@ -1,7 +1,15 @@
 import { ValidationError, WebhookVerificationError } from './errors.js';
 import type { Driver, SendContext, SendResult, WebhookRequest } from './types/driver.js';
 import type { EventOf, EventType, RelayoEvent } from './types/events.js';
-import type { BaseMessage, Channel, EmailMessage, SmsMessage } from './types/message.js';
+import type {
+  BaseMessage,
+  Channel,
+  EmailMessage,
+  PushMessage,
+  SmsMessage,
+  TelegramMessage,
+  WhatsAppMessage,
+} from './types/message.js';
 import { withRetry, type RetryOptions } from './retry.js';
 import { withUnsubscribeHeaders } from './unsubscribe.js';
 import { validate } from './validate.js';
@@ -10,6 +18,9 @@ import { validate } from './validate.js';
 export interface RelayoAccount {
   email?: Driver<EmailMessage>;
   sms?: Driver<SmsMessage>;
+  whatsapp?: Driver<WhatsAppMessage>;
+  telegram?: Driver<TelegramMessage>;
+  push?: Driver<PushMessage>;
 }
 
 export interface RelayoConfig extends RelayoAccount {
@@ -68,6 +79,9 @@ export type EventHandler<E extends RelayoEvent = RelayoEvent> = (event: E) => vo
 export interface RelayoChannels {
   readonly email: ChannelClient<EmailMessage>;
   readonly sms: ChannelClient<SmsMessage>;
+  readonly whatsapp: ChannelClient<WhatsAppMessage>;
+  readonly telegram: ChannelClient<TelegramMessage>;
+  readonly push: ChannelClient<PushMessage>;
 }
 
 export interface Relayo extends RelayoChannels {
@@ -165,7 +179,13 @@ export function createRelayo(config: RelayoConfig): Relayo {
   }
 
   function channels(account: RelayoAccount, label: string): RelayoChannels {
-    return { email: client<EmailMessage>(account, 'email', label), sms: client<SmsMessage>(account, 'sms', label) };
+    return {
+      email: client<EmailMessage>(account, 'email', label),
+      sms: client<SmsMessage>(account, 'sms', label),
+      whatsapp: client<WhatsAppMessage>(account, 'whatsapp', label),
+      telegram: client<TelegramMessage>(account, 'telegram', label),
+      push: client<PushMessage>(account, 'push', label),
+    };
   }
 
   const named = new Map(Object.entries(accounts).map(([name, account]) => [name, channels(account, `account "${name}"`)]));
@@ -239,7 +259,7 @@ export function createRelayo(config: RelayoConfig): Relayo {
 }
 
 function checkAccount(account: RelayoAccount, label: string): void {
-  for (const channel of ['email', 'sms'] as const) {
+  for (const channel of ['email', 'sms', 'whatsapp', 'telegram', 'push'] as const) {
     const driver = account[channel];
     if (driver && driver.channel !== channel) {
       throw new ValidationError(

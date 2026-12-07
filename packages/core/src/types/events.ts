@@ -3,6 +3,8 @@ import type { Channel } from './message.js';
 export type EventType =
   | 'accepted'
   | 'delivered'
+  /** The recipient read the message (WhatsApp and other chat channels). `opened` stays for email. */
+  | 'read'
   | 'deferred'
   | 'bounced'
   | 'complained'

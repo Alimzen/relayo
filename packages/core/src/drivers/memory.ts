@@ -1,7 +1,15 @@
 import type { RelayoError } from '../errors.js';
 import type { Driver, DriverCapabilities, SendContext, SendResult, WebhookRequest } from '../types/driver.js';
 import type { EventOf, EventType, RelayoEvent } from '../types/events.js';
-import type { BaseMessage, Channel, EmailMessage, SmsMessage } from '../types/message.js';
+import type {
+  BaseMessage,
+  Channel,
+  EmailMessage,
+  PushMessage,
+  SmsMessage,
+  TelegramMessage,
+  WhatsAppMessage,
+} from '../types/message.js';
 import { toRecipients } from '../validate.js';
 
 export interface SentMessage<M extends BaseMessage> {
@@ -32,6 +40,9 @@ export function memory(
   options?: MemoryDriverOptions<EmailMessage> & { channel?: 'email' },
 ): MemoryDriver<EmailMessage>;
 export function memory(options: MemoryDriverOptions<SmsMessage> & { channel: 'sms' }): MemoryDriver<SmsMessage>;
+export function memory(options: MemoryDriverOptions<WhatsAppMessage> & { channel: 'whatsapp' }): MemoryDriver<WhatsAppMessage>;
+export function memory(options: MemoryDriverOptions<TelegramMessage> & { channel: 'telegram' }): MemoryDriver<TelegramMessage>;
+export function memory(options: MemoryDriverOptions<PushMessage> & { channel: 'push' }): MemoryDriver<PushMessage>;
 export function memory(
   // `never` keeps `fail` compatible with both overloads; the channel decides the real message type.
   options: MemoryDriverOptions<never> & { channel?: Channel } = {},

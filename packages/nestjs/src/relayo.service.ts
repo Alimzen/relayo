@@ -6,11 +6,14 @@ import type {
   EventOf,
   EventType,
   Channel,
+  PushMessage,
   Relayo,
   RelayoChannels,
   RelayoEvent,
   SmsMessage,
+  TelegramMessage,
   WebhookRequest,
+  WhatsAppMessage,
 } from '@alimzen/relayo';
 import { RELAYO_CLIENT } from './constants.js';
 
@@ -25,6 +28,18 @@ export class RelayoService implements Relayo {
 
   get sms(): ChannelClient<SmsMessage> {
     return this.relayo.sms;
+  }
+
+  get whatsapp(): ChannelClient<WhatsAppMessage> {
+    return this.relayo.whatsapp;
+  }
+
+  get telegram(): ChannelClient<TelegramMessage> {
+    return this.relayo.telegram;
+  }
+
+  get push(): ChannelClient<PushMessage> {
+    return this.relayo.push;
   }
 
   /** The clients of a named account from `accounts` in the module options. */

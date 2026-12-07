@@ -1,7 +1,10 @@
-export type Channel = 'email' | 'sms';
+export type Channel = 'email' | 'sms' | 'whatsapp' | 'telegram' | 'push';
 
 export interface Recipient {
-  /** Email address, or phone number in E.164 format for SMS (`whatsapp:+34…` for WhatsApp, with drivers that support it). */
+  /**
+   * Email address, or phone number in E.164 format for SMS and WhatsApp. The `whatsapp:+34…` form on the
+   * `sms` channel still works with drivers that route on it (Twilio); new code should use the `whatsapp` channel.
+   */
   address: string;
   name?: string;
 }
@@ -22,6 +25,8 @@ export interface MessageTemplate {
   /** The template's id or alias at the provider. */
   id: string;
   variables?: Record<string, unknown>;
+  /** Language code of the template, for providers that keep one version per language (WhatsApp: `es`, `en_US`). */
+  language?: string;
 }
 
 export interface BaseMessage {
@@ -71,4 +76,67 @@ export interface SmsMessage extends BaseMessage {
   body?: string;
 }
 
-export type MessageFor<C extends Channel> = C extends 'email' ? EmailMessage : SmsMessage;
+/** Media sent with a chat message (WhatsApp, Telegram), by public https URL. */
+export interface ChatMedia {
+  type: 'image' | 'document' | 'video' | 'audio';
+  url: string;
+  /** Not allowed for `audio`. */
+  caption?: string;
+  /** Shown for `document`. */
+  filename?: string;
+}
+
+export type WhatsAppMedia = ChatMedia;
+
+/**
+ * WhatsApp message. Free text (`body`, `media`) only reaches users who wrote to you in the last 24 hours;
+ * outside that window WhatsApp requires an approved `template`.
+ */
+export interface WhatsAppMessage extends BaseMessage {
+  /** Sender: the provider's phone number id or number. Optional when the driver has a default. */
+  from?: string;
+  /** Free text. Required unless `template` or `media` gives the content. */
+  body?: string;
+  media?: ChatMedia;
+}
+
+/**
+ * Telegram message from a bot. `to` addresses are chat ids (`123456789`, `-1001234567890` for groups and
+ * channels) or `@channelusername`, not phone numbers. A user only receives messages after starting the bot.
+ */
+export interface TelegramMessage extends BaseMessage {
+  /** Text, up to 4096 characters. Required unless `media` is given. */
+  body?: string;
+  /** How Telegram reads `body` and `media.caption`. Default: plain text. */
+  format?: 'text' | 'html' | 'markdown';
+  media?: ChatMedia;
+}
+
+/**
+ * Push notification to app installs. `to` addresses are device tokens (FCM registration tokens). Needs at least
+ * one of `title`, `body` or `data` (a data-only message reaches the app without showing anything).
+ */
+export interface PushMessage extends BaseMessage {
+  title?: string;
+  body?: string;
+  /** Custom key-value data delivered to the app; keys and values are strings. */
+  data?: Record<string, string>;
+  /** https URL of an image shown in the notification. */
+  imageUrl?: string;
+  /** How long the provider may hold the message for an offline device, in seconds. */
+  ttlSeconds?: number;
+  /** `high` wakes the device now; `normal` lets the OS batch it. Default depends on the provider. */
+  priority?: 'normal' | 'high';
+  /** Messages with the same key replace each other while pending. */
+  collapseKey?: string;
+}
+
+export type MessageFor<C extends Channel> = C extends 'email'
+  ? EmailMessage
+  : C extends 'sms'
+    ? SmsMessage
+    : C extends 'whatsapp'
+      ? WhatsAppMessage
+      : C extends 'telegram'
+        ? TelegramMessage
+        : PushMessage;
