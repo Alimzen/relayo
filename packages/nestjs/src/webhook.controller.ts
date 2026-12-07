@@ -14,7 +14,7 @@ import {
 import { ValidationError, WebhookVerificationError, type Channel, type Relayo, type WebhookRequest } from '@alimzen/relayo';
 import { RELAYO_CLIENT } from './constants.js';
 
-const CHANNELS: ReadonlySet<string> = new Set<Channel>(['email', 'sms']);
+const CHANNELS: ReadonlySet<string> = new Set<Channel>(['email', 'sms', 'whatsapp', 'telegram', 'push']);
 const MAX_BODY_BYTES = 5 * 1024 * 1024;
 
 /** The parts of an Express or Fastify request we use. */

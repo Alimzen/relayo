@@ -49,7 +49,14 @@ relayo.on('bounced', (event) => {
 | [`@alimzen/relayo-resend`](packages/resend) | Resend API, Svix-signed webhooks, idempotency keys |
 | [`@alimzen/relayo-postmark`](packages/postmark) | Postmark API, webhooks with basic auth |
 | [`@alimzen/relayo-mailgun`](packages/mailgun) | Mailgun API (US and EU), signed webhooks |
+| [`@alimzen/relayo-brevo`](packages/brevo) | Brevo transactional API, webhooks authenticated by token (Brevo does not sign them) |
+| [`@alimzen/relayo-mailjet`](packages/mailjet) | Mailjet Send API v3.1, event webhooks with basic auth |
 | [`@alimzen/relayo-twilio`](packages/twilio) | Twilio SMS, signed status callbacks and STOP replies |
+| [`@alimzen/relayo-telnyx`](packages/telnyx) | Telnyx SMS, Ed25519-signed webhooks and STOP replies |
+| [`@alimzen/relayo-plivo`](packages/plivo) | Plivo SMS, delivery reports signed with `X-Plivo-Signature-V2` |
+| [`@alimzen/relayo-whatsapp`](packages/whatsapp) | WhatsApp Business Cloud API (Meta): text, media and templates, signed status webhooks with `read` events |
+| [`@alimzen/relayo-telegram`](packages/telegram) | Telegram Bot API: text and media to chat ids, `unsubscribed` when a user blocks the bot |
+| [`@alimzen/relayo-fcm`](packages/fcm) | Firebase Cloud Messaging (HTTP v1) push, service-account auth with no dependencies, dead tokens reported as rejections |
 | [`@alimzen/relayo-messagebird`](packages/messagebird) | MessageBird SMS API, status reports signed with a JWT |
 | [`@alimzen/relayo-vonage`](packages/vonage) | Vonage SMS API, delivery receipts mapped through `client-ref`, optional signatures |
 | [`@alimzen/relayo-cloud`](packages/cloud) | The Relayo platform as your provider: one key (test or live), failover across your providers, one webhook |
