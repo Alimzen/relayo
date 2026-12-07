@@ -1,0 +1,429 @@
+{
+  "_source": "Built from the payloads documented at developers.brevo.com/docs/transactional-webhooks (December 2026), with X-Mailin-custom holding the value this driver writes. Replace with captured payloads when available.",
+  "request": {
+    "event": "request",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "mirror_link": "https://app-smtp.brevo.com/log/preview/1a2000f4-4e33-23aa-ab68-900dxxx9152c",
+    "contact_id": 8
+  },
+  "delivered": {
+    "event": "delivered",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API"
+  },
+  "deferred": {
+    "event": "deferred",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "spam"
+  },
+  "softBounce": {
+    "event": "soft_bounce",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "server is down"
+  },
+  "softBounceMailboxFull": {
+    "event": "soft_bounce",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "452 4.2.2 mailbox full, over quota"
+  },
+  "softBouncePermanentText": {
+    "event": "soft_bounce",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "550 5.1.1 user unknown"
+  },
+  "hardBounce": {
+    "event": "hard_bounce",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "550 5.1.1 <noexiste@domain.com>: Recipient address rejected: User unknown"
+  },
+  "hardBounceUnknown": {
+    "event": "hard_bounce",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "server is down"
+  },
+  "hardBounceBlocklisted": {
+    "event": "hard_bounce",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "554 5.7.1 Service unavailable; Client host blocked using Spamhaus"
+  },
+  "hardBounceTemporaryText": {
+    "event": "hard_bounce",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "451 4.2.0 temporary failure"
+  },
+  "spam": {
+    "event": "spam",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "tags": [
+      "transac_messages"
+    ],
+    "source": "API"
+  },
+  "uniqueOpened": {
+    "event": "unique_opened",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933623,
+    "source": "API",
+    "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
+    "device_used": "DESKTOP",
+    "mirror_link": "https://app-smtp.brevo.com/log/preview/1a2000f4-4e33-23aa-ab68-900dxxx9152c",
+    "contact_id": 8
+  },
+  "opened": {
+    "event": "opened",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933623,
+    "source": "API",
+    "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
+    "device_used": "DESKTOP",
+    "mirror_link": "https://app-smtp.brevo.com/log/preview/1a2000f4-4e33-23aa-ab68-900dxxx9152c",
+    "contact_id": 8
+  },
+  "click": {
+    "event": "click",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
+    "device_used": "DESKTOP",
+    "mirror_link": "https://app-smtp.brevo.com/log/preview/1a2000f4-4e33-23aa-ab68-900dxxx9152c",
+    "contact_id": 8,
+    "link": "https://domain.com/product"
+  },
+  "invalidEmail": {
+    "event": "invalid_email",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API"
+  },
+  "blocked": {
+    "event": "blocked",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API"
+  },
+  "blockedWithReason": {
+    "event": "blocked",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "reason": "554 5.7.1 blocked by policy"
+  },
+  "error": {
+    "event": "error",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API"
+  },
+  "unsubscribed": {
+    "event": "unsubscribed",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API",
+    "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
+    "device_used": "DESKTOP",
+    "mirror_link": "https://app-smtp.brevo.com/log/preview/1a2000f4-4e33-23aa-ab68-900dxxx9152c",
+    "contact_id": 8
+  },
+  "proxyOpen": {
+    "event": "proxy_open",
+    "email": "example@domain.com",
+    "id": 1,
+    "date": "2020-10-09 00:00:00",
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "tag": "[\"transactionalTag\"]",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "ts_epoch": 1534486682000,
+    "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
+    "device_used": "DESKTOP",
+    "mirror_link": "https://app-smtp.brevo.com/log/preview/1a2000f4-4e33-23aa-ab68-900dxxx9152c",
+    "contact_id": 8,
+    "template_id": 1,
+    "source": "API"
+  },
+  "uniqueProxyOpen": {
+    "id": 25290,
+    "email": "",
+    "message-id": "an#2705147202202651768",
+    "date": "2024-08-22 16:03:29",
+    "tags": [
+      "this_tag",
+      "tag_thos"
+    ],
+    "tag": "[\"this_tag\", \"tag_thos\"]",
+    "event": "unique_proxy_open",
+    "subject": "this is required subject",
+    "ts": 1724322809,
+    "template_id": 660,
+    "ts_epoch": 1724322809710,
+    "ts_event": 1724322809,
+    "link": "",
+    "sender_email": "abc@sendinblue.com",
+    "mirror_link": "https://app-smtp.brevo.com/log/preview/1a2000f4-4e33-23aa-ab68-900dxxx9152c",
+    "user_agent": "Mozilla/5.0",
+    "device_used": "DESKTOP",
+    "contact_id": 4816445214646337536,
+    "source": "API"
+  },
+  "notTransactionalEvent": {
+    "event": "some_future_event",
+    "email": "example@domain.com",
+    "id": 26224,
+    "date": "2020-10-09 00:00:00",
+    "ts": 1604933619,
+    "message-id": "201798300811.5787683@relay.domain.com",
+    "ts_event": 1604933654,
+    "subject": "My first Transactional",
+    "X-Mailin-custom": "{\"relayo_message_id\":\"7b1f3c9e-6a4d-4c1e-9d2b-1f0e8a7c6b5d\",\"relayo_metadata\":{\"facturaId\":\"123\"}}",
+    "sending_ip": "xxx.xxx.xxx.xxx",
+    "template_id": 22,
+    "tags": [
+      "transac_messages"
+    ],
+    "ts_epoch": 1604933654,
+    "source": "API"
+  }
+}
