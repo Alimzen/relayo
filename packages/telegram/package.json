@@ -1,6 +1,6 @@
 {
   "name": "@alimzen/relayo-telegram",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Telegram driver for Relayo: sending through the Telegram Bot API and normalized events from its webhook updates (blocked bot, left chat).",
   "license": "MIT",
   "author": "Alimzen",

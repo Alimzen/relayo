@@ -1,6 +1,6 @@
 {
   "name": "@alimzen/relayo-brevo",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Brevo email driver for Relayo: sending through the Brevo transactional API and normalized events from its webhooks.",
   "license": "MIT",
   "author": "Alimzen",

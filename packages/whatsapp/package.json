@@ -1,6 +1,6 @@
 {
   "name": "@alimzen/relayo-whatsapp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "WhatsApp driver for Relayo: sending through the WhatsApp Business Cloud API (Meta) and normalized events from its signed status webhooks.",
   "license": "MIT",
   "author": "Alimzen",

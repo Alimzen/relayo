@@ -1,6 +1,6 @@
 {
   "name": "@alimzen/relayo-plivo",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Plivo SMS driver for Relayo: sending through the Plivo Message API and normalized events from its signed delivery reports.",
   "license": "MIT",
   "author": "Alimzen",

@@ -1,6 +1,6 @@
 {
   "name": "@alimzen/relayo-telnyx",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Telnyx SMS driver for Relayo: sending through the Telnyx Messaging API and normalized events from its signed delivery webhooks.",
   "license": "MIT",
   "author": "Alimzen",

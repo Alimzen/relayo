@@ -1,6 +1,6 @@
 {
   "name": "@alimzen/relayo-fcm",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Firebase Cloud Messaging (FCM HTTP v1) push driver for Relayo: sending to device tokens with a service account, invalid tokens reported as rejections.",
   "license": "MIT",
   "author": "Alimzen",

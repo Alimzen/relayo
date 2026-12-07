@@ -1,6 +1,6 @@
 {
   "name": "@alimzen/relayo-mailjet",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Mailjet email driver for Relayo: sending through the Mailjet Send API v3.1 and normalized events from its event webhooks.",
   "license": "MIT",
   "author": "Alimzen",
